@@ -61,8 +61,9 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
         }
     }
     var color: Int? = null
-    if (notification?.color != null) {
-        color = Color.parseColor(notification?.color)
+    val notificationColor = notification?.color
+    if (notificationColor != null) {
+        color = Color.parseColor(notificationColor)
     }
     val title = notification?.title ?: defaultTitle
     val bundle = getBundle(this)
@@ -97,7 +98,12 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
     for (key in this.data.keys) {
         intent?.putExtra(key, this.data[key])
     }
-    val resultPendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+    val resultPendingIntent = PendingIntent.getActivity(
+        context,
+        0,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
     builder.setContentIntent(resultPendingIntent)
     return builder
 }

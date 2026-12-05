@@ -1,6 +1,19 @@
 # Notifire
 
-[![Build Status](https://travis-ci.org/Commit451/Notifire.svg?branch=master)](https://travis-ci.org/Commit451/Notifire) [![](https://jitpack.io/v/Commit451/Notifire.svg)](https://jitpack.io/#Commit451/Notifire)
+Post FCM notifications while your app is in the foreground
+
+[![Build](https://github.com/Commit451/Notifire/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/Notifire/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.commit451/notifire.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/notifire)
+
+## Dependency
+
+Add `mavenCentral()` to your dependency repositories, then use the latest published version:
+
+```kotlin
+dependencies {
+    implementation("com.commit451:notifire:1.5.1")
+}
+```
 
 When you use Firebase for push notifications, sometimes you might run into the unexpected result that if the app is in the foreground, the [notification will not be posted to the device](https://firebase.google.com/docs/cloud-messaging/concept-options). Instead, you must do the work yourself. But for some applications, it still makes sense to just post the notification as it would if it were in the background. That is what Notifire was built for.
 
