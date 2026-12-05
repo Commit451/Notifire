@@ -71,9 +71,9 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
     //found default channel id via experimentation
     var channelId = "fcm_fallback_notification_channel"
     if (bundle != null && bundle.containsKey(KEY_NOTIFICATION_CHANNEL)) {
-        channelId = bundle.getString(KEY_NOTIFICATION_CHANNEL)
+        channelId = bundle.getString(KEY_NOTIFICATION_CHANNEL) ?: channelId
     } else if (applicationInfo.metaData.containsKey(KEY_MANIFEST_NOTIFICATION_CHANNEL)) {
-        channelId = applicationInfo.metaData.getString(KEY_MANIFEST_NOTIFICATION_CHANNEL)
+        channelId = applicationInfo.metaData.getString(KEY_MANIFEST_NOTIFICATION_CHANNEL) ?: channelId
     }
 
     val builder = NotificationCompat.Builder(context, channelId)
