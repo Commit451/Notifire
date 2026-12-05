@@ -22,9 +22,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         var string = ""
-        if (intent.extras != null) {
-            for (key in intent.extras.keySet()) {
-                string += "Key: $key Value: ${intent.extras.getString(key)}\n"
+        val extras = intent.extras
+        if (extras != null) {
+            for (key in extras.keySet()) {
+                string += "Key: $key Value: ${extras.getString(key)}\n"
             }
         }
         textPayload.text = string
