@@ -5,7 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import android.view.View
 import android.widget.TextView
-import com.google.firebase.iid.FirebaseInstanceId
+import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : AppCompatActivity() {
 
@@ -16,13 +16,16 @@ class MainActivity : AppCompatActivity() {
         val textPayload = findViewById<TextView>(R.id.text_payload)
         val buttonPrint = findViewById<View>(R.id.button_print)
         buttonPrint.setOnClickListener {
-            Log.d("notifire", "Token: ${FirebaseInstanceId.getInstance().token}")
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                Log.d("notifire", "Token: ${task.result}")
+            }
         }
 
         var string = ""
-        if (intent.extras != null) {
-            for (key in intent.extras.keySet()) {
-                string += "Key: $key Value: ${intent.extras.getString(key)}\n"
+        val extras = intent.extras
+        if (extras != null) {
+            for (key in extras.keySet()) {
+                string += "Key: $key Value: ${extras.getString(key)}\n"
             }
         }
         textPayload.text = string

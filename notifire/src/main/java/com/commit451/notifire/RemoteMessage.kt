@@ -61,8 +61,9 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
         }
     }
     var color: Int? = null
-    if (notification?.color != null) {
-        color = Color.parseColor(notification?.color)
+    val notificationColor = notification?.color
+    if (notificationColor != null) {
+        color = Color.parseColor(notificationColor)
     }
     val title = notification?.title ?: defaultTitle
     val bundle = getBundle(this)
@@ -70,9 +71,9 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
     //found default channel id via experimentation
     var channelId = "fcm_fallback_notification_channel"
     if (bundle != null && bundle.containsKey(KEY_NOTIFICATION_CHANNEL)) {
-        channelId = bundle.getString(KEY_NOTIFICATION_CHANNEL)
+        channelId = bundle.getString(KEY_NOTIFICATION_CHANNEL) ?: channelId
     } else if (applicationInfo.metaData.containsKey(KEY_MANIFEST_NOTIFICATION_CHANNEL)) {
-        channelId = applicationInfo.metaData.getString(KEY_MANIFEST_NOTIFICATION_CHANNEL)
+        channelId = applicationInfo.metaData.getString(KEY_MANIFEST_NOTIFICATION_CHANNEL) ?: channelId
     }
 
     val builder = NotificationCompat.Builder(context, channelId)
@@ -97,7 +98,12 @@ fun RemoteMessage.toNotificationBuilder(context: Context, defaultTitle: String, 
     for (key in this.data.keys) {
         intent?.putExtra(key, this.data[key])
     }
-    val resultPendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+    val resultPendingIntent = PendingIntent.getActivity(
+        context,
+        0,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
     builder.setContentIntent(resultPendingIntent)
     return builder
 }
